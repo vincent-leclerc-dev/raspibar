@@ -1,3 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+
+@layer utilities {
+  .table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .table td,
+  .table th {
+    border: 1px dashed #444;
+    padding: 12px;
+  }
+
+  .table th {
+    padding: 12px;
+    text-align: left;
+    color: white;
+  }
+
+ .input {
+  @apply bg-neutral-900 rounded-lg shadow-md p-2 text-neutral-500;
+}
+
+  .btn {
+    @apply cursor-pointer rounded-lg shadow-md p-2;
+  }
+
+}

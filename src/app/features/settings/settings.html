@@ -1,0 +1,20 @@
+<div class="container mx-auto flex flex-col py-8">
+  <ul class="flex gap-x-2">
+    <li [ngClass]="selectedTab() === 'pumps-as-ingredients' ? 'bg-neutral-900 text-lime-400' : 'bg-transparent hover:text-lime-300'" class="cursor-pointer p-2 rounded-t-lg font-bold"><button class="btn" type="button" (click)="selectedTab.set('pumps-as-ingredients')">Pumps as Ingredients</button></li>
+    <li [ngClass]="selectedTab() === 'pumps' ? 'bg-neutral-900 text-lime-400' : 'bg-transparent hover:text-lime-300'"  class="cursor-pointer p-2 bg-lime-500 rounded-t-lg font-bold"><button class="btn" type="button" (click)="selectedTab.set('pumps')">Pumps</button></li>
+    <li [ngClass]="selectedTab() === 'gpios' ? 'bg-neutral-900 text-lime-400' : 'bg-transparent hover:text-lime-300'" class="cursor-pointer p-2 rounded-t-lg font-bold"><button class="btn" type="button" (click)="selectedTab.set('gpios')">GPIOS</button></li>
+  </ul>
+  <div class="bg-neutral-900 p-4 rounded-b-lg rounded-tr-lg shadow-lg shadow-black">
+  @switch(selectedTab()){
+    @case('gpios'){
+      <app-gpios />
+    }
+    @case('pumps-as-ingredients'){
+      <app-pumps-as-ingredients />
+    }
+    @default{
+      <app-pumps />
+    }
+  }
+  </div>
+</div>

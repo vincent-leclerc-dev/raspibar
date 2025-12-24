@@ -1,0 +1,29 @@
+
+    <form class="w-full flex gap-2 flex-wrap bg-neutral-800 my-4 p-4 rounded-lg" [formGroup]="ingredientForm" (ngSubmit)="saveIngredient()">
+      <input type="hidden" formControlName="id">
+      <input class="input" type="text" formControlName="name" placeholder="Ingredient name">
+      <button class="btn bg-lime-500 min-w-14 rounded-md text-neutral-900 font-bold px-2" type="submit" [disabled]="ingredientForm.invalid">Save</button>
+      @if(ingredientForm.value.id){
+      <button class="btn bg-red-500 min-w-14 rounded-md text-white font-medium px-2" type="button" (click)="deleteIngredient()" [disabled]="ingredientForm.invalid">Delete</button>
+      <button class="btn bg-orange-400 min-w-14 rounded-md text-black font-medium px-2" type="button" (click)="ingredientForm.reset()" [disabled]="ingredientForm.invalid">Cancel</button>
+
+      }
+    </form>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(ingredient of ingredients(); track ingredient.id){
+        <tr class="hover:text-lime-500 cursor-pointer" (click)="editIngredient(ingredient)">
+          <td>{{ ingredient.id }}</td>
+          <td>{{ ingredient.name }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+

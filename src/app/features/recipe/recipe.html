@@ -1,0 +1,53 @@
+
+<div class="bg-neutral-900 p-4 rounded-lg shadow-lg shadow-black">
+  <form class="w-full flex flex-col gap-2 flex-wrap bg-neutral-800 p-4 rounded-lg">
+    <input type="hidden" [field]="recipeFormSignal.id">
+    <input class="input" type="text" [field]="recipeFormSignal.name" placeholder="Recipe name"/>
+    <div class="flex flex-col gap-y-2 bg-neutral-900 p-2 rounded-lg">
+      <div class="text-neutral-50">Ingrédients</div>
+      @for(ingredientForm of recipeFormSignal.ingredients; let index = $index; track index){
+      <div class="flex gap-x-2 bg-neutral-600 p-2 rounded-lg">
+        <select class="input" [field]="ingredientForm.ingredientId">
+          <option value="">Select an ingredient</option>
+          @for(ingredient of ingredients(); track ingredient.id){
+            <option value="{{ ingredient.id }}">{{ ingredient.name }}</option>
+          }
+        </select>
+        <div class="flex gap-x-2">
+          <input class="input" type="text" [field]="ingredientForm.quantity" placeholder="Quantity">
+          <input class="input" type="text" [field]="ingredientForm.unit" placeholder="Unit">
+          <button class="cursor-pointer bg-red-400 hover:bg-red-500 w-10 h-10 rounded-lg text-white font-black p-2" type="button" (click)="removeIngredient(index)">-</button>
+        </div>
+      </div>
+      }
+      <div class="flex justify-end pe-3">
+        <button class="btn bg-lime-300 hover:bg-lime-400 w-10 h-10 rounded-md text-black font-black p-2" type="button" (click)="addIngredient()">+</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-y-2 bg-neutral-700 p-2 rounded-lg">
+      <div class="font-bold">Étapes</div>
+      @for(stepForm of recipeFormSignal.steps; let index = $index; track index){
+        <div class="flex flex-col gap-y-2 bg-neutral-600 p-4 rounded-lg">
+          <input class="input" type="hidden" [field]="stepForm.stepNum">
+          <div class="flex justify-between">
+            <div class="font-bold">Étape n° {{index + 1}}</div>
+            <button class="cursor-pointer bg-red-400 hover:bg-red-500 w-10 h-10 rounded-lg text-white font-black p-2" type="button" (click)="removeStep(index)">-</button>
+          </div>
+          <textarea class="input" [field]="stepForm.description" placeholder="Description">{{stepForm.description()}}</textarea>
+        </div>
+      }
+      <div class="flex justify-end pe-3">
+        <button class="btn bg-lime-300 hover:bg-lime-400 w-10 h-10 rounded-md text-neutral-900 font-black p-2" type="button" (click)="addStep()">+</button>
+      </div>
+    </div>
+    <div class="flex gap-x-2">
+      <button class="btn bg-lime-500 hover:bg-lime-600 min-w-14 rounded-md text-black font-bold p-2" type="button" (click)="saveRecipe()">Enregistrer</button>
+      @if(recipeFormSignal.id().value()){
+      <button class="btn bg-red-500 hover:bg-red-600 min-w-14 rounded-md text-white font-bold p-2" type="button" (click)="deleteRecipe(recipeFormSignal.id().value())" [disabled]="recipeFormSignal().invalid()">Supprimer</button>
+      }
+      <button class="btn bg-orange-500 hover:bg-orange-600 min-w-14 rounded-md text-white font-bold p-2" type="button" (click)="cancelRecipe()" [disabled]="recipeFormSignal().invalid()">Annuler</button>
+    </div>
+  </form>
+</div>
+

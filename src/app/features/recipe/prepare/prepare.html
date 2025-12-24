@@ -1,0 +1,30 @@
+
+<div class="bg-neutral-900 p-4 rounded-lg shadow-lg shadow-black">
+  <div class="w-full flex flex-col gap-2 flex-wrap bg-neutral-800 p-4 rounded-lg">
+    <h2 class="text-2xl font-bold">{{recipe()?.name}}</h2>
+    <div class="flex flex-col gap-y-2 bg-neutral-900 p-2 rounded-lg">
+      <div class="text-xl text-neutral-50">Ingrédients</div>
+      @for(ingredient of recipe()?.ingredients; let index = $index; track index){
+      <div class="flex gap-x-2 bg-neutral-600 p-2 rounded-lg">
+        {{ getIngredientName(ingredient.ingredientId) }}
+        <div class="flex gap-x-2">
+          <div>{{ingredient.quantity}}</div>
+          <div>{{ingredient.unit}}</div>
+        </div>
+      </div>
+      }
+      <div class="text-xl text-neutral-50">Étapes</div>
+      @for(step of recipe()?.steps; let index = $index; track index){
+        <div class="flex flex-col gap-y-2 bg-neutral-600 p-4 rounded-lg">
+          <div class="font-bold">Étape n° {{step.stepNum}}</div>
+          <div>{{step.description}}</div>
+        </div>
+      }
+    </div>
+    <div class="flex gap-x-2">
+      <button class="btn bg-lime-500 hover:bg-lime-600 min-w-14 rounded-md text-black font-bold p-2" type="button" (click)="startRecipe()">Démarrer</button>
+      <button class="btn bg-orange-500 hover:bg-orange-600 min-w-14 rounded-md text-white font-bold p-2" type="button" (click)="cancelRecipe()">Annuler</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,16 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>GPIO (BCM)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(gpio of gpios(); track gpio.id){
+    <tr>
+      <td>{{ gpio.name }}</td>
+      <td>{{ gpio.id }}</td>
+    </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,26 @@
+
+    @if(editMode()){
+      <form class="w-full flex gap-2 flex-wrap bg-neutral-800 my-4 p-4 rounded-lg" [formGroup]="pumpAsIngredientForm" (ngSubmit)="savePumpAsIngredient()">
+        <input type="hidden" formControlName="pumpId">
+        <input class="input w-80" type="text" formControlName="ingredientId" placeholder="Ingredient Id">
+        <button class="bg-lime-500 min-w-14 rounded-md text-neutral-900 font-bold px-2" type="submit" [disabled]="pumpAsIngredientForm.invalid">Update</button>
+        <button class="btn bg-orange-400 min-w-14 rounded-md text-neutral-900 font-bold px-2" type="button" (click)="editMode.set(false)" [disabled]="pumpAsIngredientForm.invalid">Cancel</button>
+      </form>
+    }
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Pump</th>
+          <th>Ingredient</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(pumpAsIngredient of pumpsAsIngredientsNames(); track pumpAsIngredient.pumpId){
+          <tr class="hover:text-lime-500 cursor-pointer" (click)="editPumpAsIngredient(pumpAsIngredient)">
+            <td>{{ pumpAsIngredient.pumpId }}</td>
+            <td>{{ pumpAsIngredient.ingredientName}}</td>
+          </tr>
+        }
+      </tbody>
+    </table>

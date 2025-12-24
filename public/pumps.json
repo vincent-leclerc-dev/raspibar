@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Pump 1", "gpio": 17 },
+  { "id": 2, "name": "Pump 2", "gpio": 27 },
+  { "id": 3, "name": "Pump 3", "gpio": 22 }
+]
